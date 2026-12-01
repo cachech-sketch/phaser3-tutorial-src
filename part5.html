@@ -64,7 +64,7 @@
        
         player = this.physics.add.sprite(111, 345, 'dude');// this places the player 
 //pysics add makes it dynamic
-        player.setBounce(1);//maybe once he hit the loll it change the bonce that way so the lolly stay in place but he bonce higher 
+        player.setBounce(0.3);//maybe once he hit the loll it change the bonce that way so the lolly stay in place but he bonce higher 
         player.setCollideWorldBounds(true);//if want to go to a next level i wonder i can keep it true on till the player hits a point on the ground and then make go to the next level //doest let the player leave world bounds 
 
         this.anims.create({
@@ -86,14 +86,35 @@
             frameRate: 10,
             repeat: -1
         });
+       cursors = this.input.keyboard.createCursorKeys();
+       
         //this many be the way becuase it check for group if thing are tounching and add to then if make the loll a varble then make so when player colldiers with it will incress the bounce but  the loll will have to become dymic insted 
         this.physics.add.collider(player, platforms); //if player hit loll then bouce is ++ maybe have make loll there own thing 
-
+ 
 
     }
 
     function update ()
     {
+        if(cursors.left.isDown){
+
+player.setVelocityX(-150)
+player.anims.play('left,true')
+
+        }
+        else if (cursors.right.isDown){
+player.setVelocityX(160);
+player.anims.play('right','true')
+
+        }
+else{ player.setVelocityX(0)
+player.anims.play('turn')
+
+}
+
+if(cursors.up.isDown && player.body.touching.down){
+    player.setVelocityY(-300)
+}
     }
 
 </script>

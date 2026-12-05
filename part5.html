@@ -34,17 +34,16 @@
 
     var player;
     var platforms;
-
+var cursors
     var game = new Phaser.Game(config);
 
     function preload ()
     //maybe find a way to size up the scene so i dont have to make all my assists so small
     {    this.load.image('night','assets/nightsky.png');
         this.load.image('ground', 'assets/platform.png');
-        this.load.image('star', 'assets/star.png');
-        this.load.image('bomb', 'assets/bomb.png');
+       
           this.load.image('lollpop','assets/lollpop.png')
-        this.load.spritesheet('dude', 'assets/dude.png', { frameWidth: 32, frameHeight: 48 });//becuase of frame i might need make muliple cake cat insted of just one if i want to look like its moveing  
+        this.load.image('cat cake ', 'assets/cat cake.png');//becuase of frame i might need make muliple cake cat insted of just one if i want to look like its moveing  
     }
     //ask if am going have make a to make a lot cake cat get to look like its moving 
 
@@ -53,6 +52,7 @@
 //fix the night sky agign // update fix make sure your addding add this image not load this image for the other parts 
         platforms = this.physics.add.staticGroup();
         //ok put lolls them before the ground other wise it looks gross
+        
         platforms.create(230,500,'lollpop')
          platforms.create(434,300,'lollpop')//if one is before the ground gave a wierd gap but that chould be cool 
           platforms.create(200,165,'lollpop') 
@@ -62,30 +62,13 @@
         platforms.create(50, 250, 'ground');
         platforms.create(750, 220, 'ground');
        
-        player = this.physics.add.sprite(111, 345, 'dude');// this places the player 
+        player=this.physics.add.sprite(100,450,'cat cake')
+        ;// this places the player 
 //pysics add makes it dynamic
         player.setBounce(0.3);//maybe once he hit the loll it change the bonce that way so the lolly stay in place but he bonce higher 
         player.setCollideWorldBounds(true);//if want to go to a next level i wonder i can keep it true on till the player hits a point on the ground and then make go to the next level //doest let the player leave world bounds 
 
-        this.anims.create({
-            key: 'left',
-            frames: this.anims.generateFrameNumbers('dude', { start: 0, end: 3 }),// i want to see if i can change the move when the player hit a lollpop like they bouce and goes right goes and turn into left and goes back when do it agian 
-            frameRate: 10,
-            repeat: -1
-        });
-
-        this.anims.create({
-            key: 'turn',
-            frames: [ { key: 'dude', frame: 4 } ],
-            frameRate: 20
-        });
-
-        this.anims.create({
-            key: 'right',
-            frames: this.anims.generateFrameNumbers('dude', { start: 5, end: 8 }),
-            frameRate: 10,
-            repeat: -1
-        });
+        
        cursors = this.input.keyboard.createCursorKeys();
        
         //this many be the way becuase it check for group if thing are tounching and add to then if make the loll a varble then make so when player colldiers with it will incress the bounce but  the loll will have to become dymic insted 
@@ -99,16 +82,15 @@
         if(cursors.left.isDown){
 
 player.setVelocityX(-150)
-player.anims.play('left,true')
+
 
         }
         else if (cursors.right.isDown){
 player.setVelocityX(160);
-player.anims.play('right','true')
 
         }
 else{ player.setVelocityX(0)
-player.anims.play('turn')
+
 
 }
 

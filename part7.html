@@ -68,7 +68,7 @@ pop.create(230,520,'lollpop')
        
  
        player= this.physics.add.sprite(200,300,'cat cake')
-
+//make imge 
         player.setBounce(0.1);
         player.setCollideWorldBounds(true);
 
@@ -76,9 +76,11 @@ pop.create(230,520,'lollpop')
 
         cursors = this.input.keyboard.createCursorKeys();
 
-        this.physics.add.collider(player, platforms);// 
+        this.physics.add.collider(player, platforms,makeitnotbouce);// /hit === no more bouce 
         this.physics.add.collider(player,pop,makbouce)//fucantion to see if it 
-      0
+      function makeitnotbouce(player,plateform){
+        player.setBounce(0)// when hit with the ground it set bouce to zero so olny the pop make the cat bocue 
+      }
 
 
 function makbouce(player,pop){

@@ -59,12 +59,12 @@ var spikes
             //static group make so when cat cat jump on to somthing it doent fall off
      spikes=this.physics.add.staticGroup()
 pop.create(230,520,'lollpop')
-         pop.create(444,359,'lollpop')//2//if one is before the ground gave a wierd gap but that chould be cool 
+         pop.create(500,359,'lollpop')//2//if one is before the ground gave a wierd gap but that chould be cool 
           pop.create(200,212,'lollpop') //3
  
        platforms.create(200, 566, 'ground')
  
-         platforms.create(600, 400, 'ground');
+         platforms.create(688, 400, 'ground');
          platforms.create(50, 250, 'ground');
          platforms.create(750, 220, 'ground');
    let x=558//set x 
@@ -83,7 +83,7 @@ pop.create(230,520,'lollpop')
 
 fallig=
 
-        player.setBounce(0.1);// is need the players needs to be bouce all ready or other funcation dont work 
+        // is need the players needs to be bouce all ready or other funcation dont work 
         player.setCollideWorldBounds(true);
 //makes it so you dont fall out the world 
        
@@ -92,10 +92,13 @@ fallig=
 
         this.physics.add.collider(player, platforms,makeitnotbouce);// /hit === no more bouce 
         this.physics.add.collider(player,pop,makbouce)//fucantion to see if it 
+        this.physics.add.collider(player,spikes,owthatHurts)
       function makeitnotbouce(player,plateform){
+      
         player.setBounce(0)// when hit with the ground it set bouce to zero so olny the pop make the cat bocue 
         // use player group 
-      }
+      
+    }
 
 
 function makbouce(player,pop){
@@ -104,7 +107,15 @@ function makbouce(player,pop){
 
 }
    
+function owthatHurts(spikes,player){
 
+// // make it red and then destory player body 
+    player.setBounce(0)
+
+
+
+
+}
 
 
     }

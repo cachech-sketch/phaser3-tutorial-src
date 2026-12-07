@@ -67,8 +67,8 @@ pop.create(230,520,'lollpop')
          platforms.create(600, 400, 'ground');
          platforms.create(50, 250, 'ground');
          platforms.create(750, 220, 'ground');
-   let x=558
-   let y=430
+   let x=558//set x 
+   let y=430//set y no const becuse this needs to change 
  
        player= this.physics.add.sprite(200,300,'cat cake')
                for(let i =0;i<5;i++){
@@ -83,7 +83,7 @@ pop.create(230,520,'lollpop')
 
 fallig=
 
-        player.setBounce(0.1);// is need 
+        player.setBounce(0.1);// is need the players needs to be bouce all ready or other funcation dont work 
         player.setCollideWorldBounds(true);
 //makes it so you dont fall out the world 
        

@@ -31,64 +31,75 @@
             update: update
         }
     };
-
-    var player;
-    var platforms;
-    var cursors;
-var pop
+//makes groups 
+    var player;//player group cat cake and all the phycis aroud cat cake 
+    var platforms;// ground group 
+    var cursors;// group that makes keys
+var pop// group that makes lollpops 
 var fallig
+var spikes
     var game = new Phaser.Game(config);
 
     function preload ()
-    {
+    {//this prelods the images it does not make anything all assets go here spite or anything you want to be displayed on screen or to do something 
        this.load.image('night','assets/nightsky.png');
         this.load.image('ground', 'assets/platform.png');
         this.load.image('cat cake ', 'assets/cat cake.png');//becuase of frame i might need make muliple cake cat insted of just one if i want to look like its moveing  
        this.load.image('lollpop','assets/smallse.png')
         this.load.image('cat cake','assets/cat cake small.png');
+        this.load.image('spikes','assets/spikes.png')
     }
 
     function create ()
-    {
+    {//make and add imgem  pychis 
         this.add.image(400, 100, 'night');
 
         platforms = this.physics.add.staticGroup();
           pop=this.physics.add.staticGroup()
-            
-     
+            //static group make so when cat cat jump on to somthing it doent fall off
+     spikes=this.physics.add.staticGroup()
 pop.create(230,520,'lollpop')
          pop.create(444,359,'lollpop')//2//if one is before the ground gave a wierd gap but that chould be cool 
           pop.create(200,212,'lollpop') //3
-     
-       
+ 
        platforms.create(200, 566, 'ground')
  
          platforms.create(600, 400, 'ground');
          platforms.create(50, 250, 'ground');
          platforms.create(750, 220, 'ground');
-       
+   let x=558
+   let y=430
  
        player= this.physics.add.sprite(200,300,'cat cake')
-//make imge no sprite sheet need and then add pysics to move 
+               for(let i =0;i<5;i++){
+   //makes spikes five times useing spike group 
+   spikes.create(y,x,'spikes')//makes more spikes 
+       x=x+1//add 
+       y=y+85
+ //fix later it make cat cake for some reason go throth the floor 
+     }
+       
+//make imge no sprite sheet need and then add pysics to move spite allows me to add pyhics think like a ghost you can do stuff with 
 
 fallig=
 
-        player.setBounce(0.1);
+        player.setBounce(0.1);// is need 
         player.setCollideWorldBounds(true);
 //makes it so you dont fall out the world 
        
-
+//makes the cusor group and sets it so to were you can make the keys 
         cursors = this.input.keyboard.createCursorKeys();
 
         this.physics.add.collider(player, platforms,makeitnotbouce);// /hit === no more bouce 
         this.physics.add.collider(player,pop,makbouce)//fucantion to see if it 
       function makeitnotbouce(player,plateform){
         player.setBounce(0)// when hit with the ground it set bouce to zero so olny the pop make the cat bocue 
+        // use player group 
       }
 
 
 function makbouce(player,pop){
-//makes bouce on hit with pop 
+//makes bouce on hit with pop  use player group and use set methoid 
  player.setBounce(1)
 
 }

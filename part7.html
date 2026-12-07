@@ -2,7 +2,7 @@
 <html lang="en"> 
 <head> 
     <meta charset="UTF-8" />
-    <title>Making your first Phaser 3 Game - Part 7</title>
+    <title>cat cake 7</title>
     <script src="//cdn.jsdelivr.net/npm/phaser@3.11.0/dist/phaser.js"></script>
     <style type="text/css">
         body {
@@ -36,6 +36,7 @@
     var platforms;
     var cursors;
 var pop
+var fallig
     var game = new Phaser.Game(config);
 
     function preload ()
@@ -54,21 +55,24 @@ var pop
         platforms = this.physics.add.staticGroup();
           pop=this.physics.add.staticGroup()
             
-       
+     
 pop.create(230,520,'lollpop')
          pop.create(444,359,'lollpop')//2//if one is before the ground gave a wierd gap but that chould be cool 
           pop.create(200,212,'lollpop') //3
      
-      
-       platforms.create(400, 568, 'ground').setScale(2).refreshBody();
+       
+       platforms.create(200, 566, 'ground')
  
-        platforms.create(600, 400, 'ground');
-        platforms.create(50, 250, 'ground');
-        platforms.create(750, 220, 'ground');
+         platforms.create(600, 400, 'ground');
+         platforms.create(50, 250, 'ground');
+         platforms.create(750, 220, 'ground');
        
  
        player= this.physics.add.sprite(200,300,'cat cake')
 //make imge no sprite sheet need and then add pysics to move 
+
+fallig=
+
         player.setBounce(0.1);
         player.setCollideWorldBounds(true);
 //makes it so you dont fall out the world 

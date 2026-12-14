@@ -1,3 +1,4 @@
+//
 <!doctype html> 
 <html lang="en"> 
 <head> 
@@ -31,6 +32,12 @@
             update: update
         }
     };
+    // phaer  tutorial https://phaser.io/tutorials/making-your-first-phaser-3-game/part1
+
+
+
+
+
 //makes groups 
     var player;//player group cat cake and all the phycis aroud cat cake 
     var platforms;// ground group 
@@ -45,25 +52,25 @@ var spikes
        this.load.image('night','assets/nightsky.png');
         this.load.image('ground', 'assets/platform.png');
         this.load.image('cat cake ', 'assets/cat cake.png');//becuase of frame i might need make muliple cake cat insted of just one if i want to look like its moveing  
-       this.load.image('lollpop','assets/smallse.png')
+       this.load.image('lollpop','assets/smallse.png');
         this.load.image('cat cake','assets/cat cake small.png');
-        this.load.image('spikes','assets/spikes.png')
-         this.load.image('falleingspikes ','assets/falling.png')
+        this.load.image('spikes','assets/spikes.png');
+         this.load.image('falleingspikes ','assets/falling.png');
     }
 
     function create ()
     {//make and add imgem  pychis 
         this.add.image(400, 100, 'night');
-
-        platforms = this.physics.add.staticGroup();
-          pop=this.physics.add.staticGroup()
+        // add night imgen to make it 
+        platforms = this.physics.add.staticGroup();// add a static body to platform group for ground 
+          pop=this.physics.add.staticGroup()//adds a static body to pop group for lollpops 
             //static group make so when cat cat jump on to somthing it doent fall off
-     spikes=this.physics.add.staticGroup()
-pop.create(230,520,'lollpop')
+     spikes=this.physics.add.staticGroup()//add a static body to spike group for spikes 
+pop.create(230,520,'lollpop')//crates lollpop and add to the scean 
          pop.create(500,359,'lollpop')//2//if one is before the ground gave a wierd gap but that chould be cool 
           pop.create(200,212,'lollpop') //3
  
-       platforms.create(200, 566, 'ground')
+       platforms.create(200, 566, 'ground')// crates ground 
  
        
        
@@ -71,30 +78,30 @@ pop.create(230,520,'lollpop')
    let x=558//set x 
    let y=430//set y no const becuse this needs to change 
  
-       player= this.physics.add.sprite(200,300,'cat cake')
-               for(let i =0;i<5;i++){
+       player= this.physics.add.sprite(200,300,'cat cake')// add spirte for a imgem and thus instead of spirt sheet i can use a imgem png and still have pysics take to a sprite body 
+               for(let i =0;i<5;i++){//loop with conunter count loop it hit hit 5 and stop make the spikes
    //makes spikes five times useing spike group 
-   spikes.create(y,x,'spikes')//makes more spikes 
-       x=x+1//add 
-       y=y+85
- //fix later it make cat cake for some reason go throth the floor 
+        spikes.create(y,x,'spikes')//makes more spikes 
+         x=x+1//add it add 1 to the spikes x and y 
+        y=y+85
+ //fix 
      }
        
 //make imge no sprite sheet need and then add pysics to move spite allows me to add pyhics think like a ghost you can do stuff with 
 
-fallig=//use later 
+        fallig=//use later 
 
         // is need the players needs to be bouce all ready or other funcation dont work 
-        player.setCollideWorldBounds(true);
+        player.setCollideWorldBounds(true);//set bounds of wolrd for player when true the player see the bound as a box it keep it from out the world 
 //makes it so you dont fall out the world 
        
 //makes the cusor group and sets it so to were you can make the keys 
         cursors = this.input.keyboard.createCursorKeys();
-
+//colliders when the frist gorup hit the seound group and it hits it  will  then call the funcation 
         this.physics.add.collider(player, platforms,makeitnotbouce);// /hit === no more bouce 
         this.physics.add.collider(player,pop,makbouce)//fucantion to see if it 
         this.physics.add.collider(player,spikes,owthatHurts)
-      function makeitnotbouce(player,plateform){
+function makeitnotbouce(player,plateform){
       
         player.setBounce(0)// when hit with the ground it set bouce to zero so olny the pop make the cat bocue 
         // use player group 
@@ -112,9 +119,9 @@ function owthatHurts(spikes,player){
 
 // // make it red and then destory player body 
     player.setBounce(0)
-spikes.setTint("red")// make go away 
-player.pa
-alert("you died ")
+    spikes.setTint("red")// make go away 
+    
+    alert("you died ")
 // this.scene.restart() not working fix later after death idea was it restart so go back with have to reload your self 
 
 
@@ -128,7 +135,7 @@ alert("you died ")
         if (cursors.left.isDown)
         {
             player.setVelocityX(-160);
-
+                //moves if left arrow button is dwon 
            
         }
         else if (cursors.right.isDown)
@@ -136,17 +143,20 @@ alert("you died ")
             player.setVelocityX(160);
 //no spite sheet no need for aims 
            //makes black srceen of death 
+//moves right if right arrow is dwon
+
         }
         else
         {
             player.setVelocityX(0);
-
+//if no button is hit its vaule is zero 
           
         }
 
         if (cursors.up.isDown && player.body.touching.down)
         {
             player.setVelocityY(-330);
+            //adds jump 
         }
     }
 
